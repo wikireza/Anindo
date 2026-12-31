@@ -144,8 +144,6 @@ jobs:
                       }
                   }.reversed()
 
-              override fun seasonListParse(response: Response): List<SAnime> = throw UnsupportedOperationException()
-
               // Video: baca m3u8 langsung; kalau tidak ada, pakai WebView
               override fun videoListParse(response: Response): List<Video> =
                   response.asJsoup().select("a.server[data-video]")
