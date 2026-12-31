@@ -223,7 +223,9 @@ jobs:
           EOF
       - name: Build APK
         working-directory: repo
-        run: ./gradlew :src:id:animeindolol:assembleDebug
+        run: |
+          ./gradlew :src:id:animeindolol:spotlessApply
+          ./gradlew :src:id:animeindolol:assembleDebug
       - uses: actions/upload-artifact@v4
         with:
           name: animeindo-apk
